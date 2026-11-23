@@ -108,6 +108,15 @@
   "brands": 300
  },
  {
+  "code": "10143",
+  "name": "Samui",
+  "nameTh": "สมุย",
+  "planDate": "20261101",
+  "floors": 2,
+  "blocks": 111,
+  "brands": 114
+ },
+ {
   "code": "10149",
   "name": "WestGate",
   "nameTh": "เวสต์เกต",
@@ -124,6 +133,15 @@
   "floors": 4,
   "blocks": 82,
   "brands": 83
+ },
+ {
+  "code": "10153",
+  "name": "Patong",
+  "nameTh": "ป่าตอง",
+  "planDate": "20261101",
+  "floors": 6,
+  "blocks": 101,
+  "brands": 102
  },
  {
   "code": "10158",
@@ -160,5 +178,23 @@
   "floors": 3,
   "blocks": 148,
   "brands": 154
+ },
+ {
+  "code": "10199",
+  "name": "Nakornsawan",
+  "nameTh": "นครสวรรค์",
+  "planDate": "20261101",
+  "floors": 3,
+  "blocks": 145,
+  "brands": 171
+ },
+ {
+  "code": "10201",
+  "name": "Nakhon Pathom",
+  "nameTh": "นครปฐม",
+  "planDate": "20261101",
+  "floors": 3,
+  "blocks": 79,
+  "brands": 79
  }
 ]
