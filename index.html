@@ -355,6 +355,9 @@ table.t tr:last-child td{border-bottom:0}
 <script>
 (() => {
 const CFG = Object.assign({API_URL:"", DEMO_ADMIN_CODE:"7777777", REFRESH_SECONDS:45}, window.BRAND_CHECK_CONFIG || {});
+// ร้านค้าเช่า: เพิ่มต่อท้าย Department ทุกสาขา (แก้รายการได้ใน config.js → TENANT_DEPT / TENANT_SUBS)
+const TENANT_DEPT = CFG.TENANT_DEPT || "ร้านค้าเช่า (Tenant)";
+const TENANT_SUBS = CFG.TENANT_SUBS || ["อาหารและเครื่องดื่ม (F&B)", "ร้านบริการ (ซ่อม / ตัดผม / สปา / ซักรีด)", "ธนาคารและการเงิน", "มือถือและไอที", "สุขภาพ (คลินิก / ร้านยา)", "ร้านค้าเช่าอื่น ๆ"];
 const ST_TXT = {pending:"รอยืนยัน", ok:"ยืนยันแล้ว", changed:"มีการเปลี่ยนแปลง", none:"ไม่มีแบรนด์ในไฟล์", draft:"ยังไม่บันทึก"};
 const IT_TXT = {present:"ยังอยู่", out:"ออกแล้ว", moved:"ย้าย Block"};
 const POSITIONS = Array.isArray(CFG.POSITIONS) && CFG.POSITIONS.length ? CFG.POSITIONS : ["SGM","Secretary","Admin SMM","SMM","DSM"];
@@ -417,6 +420,7 @@ async function loadStore(code){
   ctx.DEPT_SUBS = {};
   for (const r of ctx.ROWS.values()) if (r.d && r.s) (ctx.DEPT_SUBS[r.d] ||= new Set()).add(r.s);
   ctx.DEPTS = Object.keys(ctx.DEPT_SUBS).sort();
+  ctx.DEPT_SUBS[TENANT_DEPT] = new Set(TENANT_SUBS); ctx.DEPTS.push(TENANT_DEPT);
   storeCache[code] = ctx; return ctx;
 }
 const FL = f => S?.FLABEL[f] || f;
@@ -776,9 +780,9 @@ function renderBlockPanel(p){
         <span class="qbadge"></span>
         ${it.src==="new"?`<button class="btn ghost sm" type="button" data-act="del" aria-label="ลบแบรนด์นี้">✕</button>`:""}</div>
       ${ui.matchFor===k?matchBox():""}
-      ${it.r==null?`<div class="newdept"><div class="qask">แบรนด์นี้อยู่ Department / Subdepartment ไหน?</div>
-        <select data-act="nd" aria-label="Department"><option value="">เลือก Department</option>${S.DEPTS.map(dp=>`<option value="${esc(dp)}" ${it.d===dp?"selected":""}>${esc(dp)}</option>`).join("")}</select>
-        <select data-act="ns" aria-label="Subdepartment" ${it.d?"":"disabled"}><option value="">เลือก Subdepartment</option>${it.d?[...(S.DEPT_SUBS[it.d]||[])].sort().map(sb=>`<option value="${esc(sb)}" ${it.s===sb?"selected":""}>${esc(sb)}</option>`).join(""):""}</select></div>`:""}
+      ${it.r==null?`<div class="newdept"><div class="qask">แบรนด์นี้อยู่ Department / Subdepartment ไหน? <small style="font-weight:400;color:var(--fg-3)">ร้านค้าเช่า เลือก “${esc(TENANT_DEPT)}” ท้ายรายการ</small></div>
+        <select data-act="nd" aria-label="Department"><option value="">เลือก Department</option><optgroup label="แผนก CDS">${S.DEPTS.filter(dp=>dp!==TENANT_DEPT).map(dp=>`<option value="${esc(dp)}" ${it.d===dp?"selected":""}>${esc(dp)}</option>`).join("")}</optgroup><optgroup label="ร้านค้าเช่า"><option value="${esc(TENANT_DEPT)}" ${it.d===TENANT_DEPT?"selected":""}>${esc(TENANT_DEPT)}</option></optgroup></select>
+        <select data-act="ns" aria-label="${it.d===TENANT_DEPT?"ประเภทร้านค้าเช่า":"Subdepartment"}" ${it.d?"":"disabled"}><option value="">${it.d===TENANT_DEPT?"เลือกประเภทร้านค้าเช่า":"เลือก Subdepartment"}</option>${it.d?(it.d===TENANT_DEPT?TENANT_SUBS:[...(S.DEPT_SUBS[it.d]||[])].sort()).map(sb=>`<option value="${esc(sb)}" ${it.s===sb?"selected":""}>${esc(sb)}</option>`).join(""):""}</select></div>`:""}
       <div class="qask">แบรนด์นี้ยังอยู่ใน Block ${b.id} ไหม?</div>
       <div class="seg" role="group" aria-label="สถานะแบรนด์">${["present","out","moved"].map(s=>`<button type="button" class="${s}" data-act="st" data-v="${s}" aria-pressed="${it.status===s}">${IT_TXT[s]}</button>`).join("")}</div>
       ${it.status==="moved"?`<div class="row2"><span style="font-size:12.5px;color:var(--fg-2)">ย้ายไป</span>
