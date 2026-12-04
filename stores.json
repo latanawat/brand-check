@@ -9,6 +9,15 @@
   "brands": 252
  },
  {
+  "code": "10103",
+  "name": "Silom Complex",
+  "nameTh": "สีลม คอมเพล็กซ์",
+  "planDate": "20261101",
+  "floors": 4,
+  "blocks": 84,
+  "brands": 98
+ },
+ {
   "code": "10104",
   "name": "Lardprao",
   "nameTh": "ลาดพร้าว",
@@ -16,6 +25,15 @@
   "floors": 5,
   "blocks": 153,
   "brands": 173
+ },
+ {
+  "code": "10105",
+  "name": "Ramindra",
+  "nameTh": "รามอินทรา",
+  "planDate": "20261101",
+  "floors": 4,
+  "blocks": 74,
+  "brands": 75
  },
  {
   "code": "10107",
@@ -68,8 +86,8 @@
   "nameTh": "พระราม 2",
   "planDate": "20261101",
   "floors": 5,
-  "blocks": 78,
-  "brands": 83
+  "blocks": 84,
+  "brands": 88
  },
  {
   "code": "10121",
@@ -79,6 +97,15 @@
   "floors": 4,
   "blocks": 201,
   "brands": 229
+ },
+ {
+  "code": "10125",
+  "name": "Chaengwattana",
+  "nameTh": "แจ้งวัฒนะ",
+  "planDate": "20261101",
+  "floors": 6,
+  "blocks": 225,
+  "brands": 266
  },
  {
   "code": "10127",
@@ -135,6 +162,15 @@
   "brands": 83
  },
  {
+  "code": "10152",
+  "name": "Nakhon Ratchasima",
+  "nameTh": "นครราชสีมา",
+  "planDate": "20261101",
+  "floors": 5,
+  "blocks": 135,
+  "brands": 148
+ },
+ {
   "code": "10153",
   "name": "Patong",
   "nameTh": "ป่าตอง",
@@ -171,6 +207,15 @@
   "brands": 129
  },
  {
+  "code": "10168",
+  "name": "Westville",
+  "nameTh": "เวสต์วิลล์",
+  "planDate": "20261101",
+  "floors": 2,
+  "blocks": 127,
+  "brands": 131
+ },
+ {
   "code": "10169",
   "name": "Fashion Island",
   "nameTh": "แฟชั่นไอส์แลนด์",
@@ -178,6 +223,15 @@
   "floors": 3,
   "blocks": 148,
   "brands": 154
+ },
+ {
+  "code": "10198",
+  "name": "Bangrak",
+  "nameTh": "บางรัก",
+  "planDate": "20261101",
+  "floors": 4,
+  "blocks": 84,
+  "brands": 95
  },
  {
   "code": "10199",
@@ -196,5 +250,23 @@
   "floors": 3,
   "blocks": 79,
   "brands": 79
+ },
+ {
+  "code": "10203",
+  "name": "Dusit Central Park",
+  "nameTh": "ดุสิต เซ็นทรัล พาร์ค",
+  "planDate": "20261101",
+  "floors": 2,
+  "blocks": 7,
+  "brands": 7
+ },
+ {
+  "code": "10204",
+  "name": "Rama 9",
+  "nameTh": "พระราม 9",
+  "planDate": "20261101",
+  "floors": 6,
+  "blocks": 130,
+  "brands": 134
  }
 ]
